@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { Eye } from "lucide-react";
 import Image from "next/image";
+import BreakingNewsTicker from "./breaking-news-ticker";
 
 interface HeroBannerTag {
   label: string;
@@ -108,35 +110,19 @@ export default function HeroBanner({
               {timeAgo && views && <span className="text-white/30">•</span>}
               {views && (
                 <span className="flex items-center gap-1">
-                  {/* eye icon */}
-                  <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
+                  <Eye size={13} />
                   {views}
                 </span>
               )}
             </div>
           )}
         </div>
+
+        <div className="absolute bottom-0 left-0 w-full z-10">
+          <BreakingNewsTicker label="LATEST" speed={20} separator="•" />
+        </div>
       </div>
     </>
   );
 }
 
-// ─── Usage ────────────────────────────────────────────────────────────────────
-//
-// <HeroBanner
-//   imageUrl="/images/hero.jpg"
-//   tags={[
-//     { label: "Breaking", variant: "breaking", href: "/breaking" },
-//     { label: "National", href: "/national" },
-//   ]}
-//   title="Nepal Government Announces Major Infrastructure Development Plan"
-//   excerpt="The government unveiled a comprehensive plan to build new highways, bridges, and hydropower projects across the country."
-//   author="Priya Shrestha"
-//   timeAgo="2h ago"
-//   views="18.4K"
-//   href="/articles/infrastructure-plan"
-//   height="h-[520px]"
-// />

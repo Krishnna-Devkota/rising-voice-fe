@@ -27,8 +27,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
     const isVertical = variant === "vertical";
 
     return (
-        <div className="w-full flex flex-col items-center gap-2 bg-gray-100
-        p-2">
+        <div className={`relative w-full flex flex-col items-center gap-2 bg-gray-100 p-2 ${isVertical ? "rounded-2xl border border-gray-200" : ""}`}>
             {/* Top label */}
             <span className="text-gray-400 text-xs uppercase tracking-widest">
                 {label}
@@ -37,10 +36,10 @@ export const AdBanner: React.FC<AdBannerProps> = ({
             {/* Banner Box */}
             <div
                 className={`relative overflow-hidden rounded-xl bg-[#2a2a2a] flex items-center justify-center mx-auto w-2/3
-                ${isVertical ? "flex-col py-12 px-20 min-h-64" : "flex-row py-6 px-10 gap-6"}
+                ${isVertical ? "flex-col py-12 px-12 min-h-64" : "flex-row py-6 px-10 gap-6"}
                 `}
-            >               
-             {/* Content */}
+            >
+                {/* Content */}
                 <div className={`relative z-10 flex flex-col items-center text-center ${isVertical ? "gap-3" : "gap-1"}`}>
                     {icon && (
                         <div className={`${isVertical ? "text-5xl mb-1" : "text-3xl"}`}>
@@ -70,7 +69,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
                 {isVertical && (
                     <Link
                         href={ctaHref}
-                        className="relative z-10 mt-3 bg-white text-black text-sm font-black uppercase tracking-widest px-10 py-3 rounded hover:bg-gray-100 transition-colors duration-200 no-underline"
+                        className="relative z-10 mt-3 bg-white text-black text-xs font-black uppercase tracking-widest px-6 py-3 rounded hover:bg-gray-100 transition-colors duration-200 no-underline"
                     >
                         {ctaText}
                     </Link>
@@ -81,6 +80,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
             <span className="text-gray-400 text-xs uppercase tracking-widest">
                 {label === "SPONSORED" ? "ADVERTISEMENT" : label}
             </span>
+
         </div>
     );
 };

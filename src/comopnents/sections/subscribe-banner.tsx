@@ -27,7 +27,7 @@ export default function SubscribeBanner({
   };
 
   return (
-    <div className="w-full bg-[#2563eb] flex flex-col items-center justify-center gap-4 py-10 px-6 text-center"> 
+    <div className="w-full bg-[#2563eb] flex flex-col items-center justify-center gap-4 py-6 px-6 text-center"> 
       <p className="text-white/80 text-xs font-bold tracking-[0.25em] uppercase">
         {tagline}
       </p>  

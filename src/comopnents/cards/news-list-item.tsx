@@ -20,7 +20,8 @@ const NewsListItem: React.FC<NewsListItemProps> = ({
     href,
 }) => {
     return (
-        <Link href={href} className="flex gap-4 group no-underline">
+        <>  
+        <Link href={href} className="flex gap-4 group no-underline ">
             {/* Thumbnail */}
             <div className="relative w-24 h-20 flex-shrink-0 overflow-hidden">
                 <Image
@@ -40,8 +41,12 @@ const NewsListItem: React.FC<NewsListItemProps> = ({
                     {title}
                 </h3>
                 <span className="text-gray-400 text-xs">{timeAgo}</span>
+
             </div>
+            
         </Link>
+        <div className="h-px bg-gray-200 w-full my-1" />
+        </>
     );
 };
 
