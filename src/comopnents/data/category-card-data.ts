@@ -30,8 +30,5 @@ export const categoryCardData: CategoryCardProps[] = [
     icon: BookOpen,
     label: "EDUCATION",
   },
-  {
-    icon: Users,
-    label: "COMMUNITY",
-  },
+
 ];

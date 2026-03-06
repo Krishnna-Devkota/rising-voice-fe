@@ -27,7 +27,8 @@ export const AdBanner: React.FC<AdBannerProps> = ({
     const isVertical = variant === "vertical";
 
     return (
-        <div className="w-full flex flex-col items-center gap-2">
+        <div className="w-full flex flex-col items-center gap-2 bg-gray-100
+        p-2">
             {/* Top label */}
             <span className="text-gray-400 text-xs uppercase tracking-widest">
                 {label}
@@ -35,9 +36,9 @@ export const AdBanner: React.FC<AdBannerProps> = ({
 
             {/* Banner Box */}
             <div
-                className={`relative w-full overflow-hidden rounded-xl bg-[#2a2a2a] flex items-center justify-center
-          ${isVertical ? "flex-col py-12 px-6 min-h-64" : "flex-row py-6 px-10 gap-6"}
-        `}
+                className={`relative overflow-hidden rounded-xl bg-[#2a2a2a] flex items-center justify-center mx-auto w-2/3
+                ${isVertical ? "flex-col py-12 px-20 min-h-64" : "flex-row py-6 px-10 gap-6"}
+                `}
             >               
              {/* Content */}
                 <div className={`relative z-10 flex flex-col items-center text-center ${isVertical ? "gap-3" : "gap-1"}`}>
@@ -49,14 +50,14 @@ export const AdBanner: React.FC<AdBannerProps> = ({
                     <p className="text-gray-300 text-xs font-bold uppercase tracking-widest">
                         {category}
                     </p>
-                    <h2 className={`text-white font-black leading-tight ${isVertical ? "text-2xl" : "text-xl"}`}>
+                    <h2 className={`text-white font-black leading-tight ${isVertical ? "text-md" : "text-md"}`}>
                         {title}
                     </h2>
                     {description && !contactEmail && (
                         <p className="text-gray-400 text-sm">{description}</p>
                     )}
                     {contactEmail && (
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-gray-400 text-xs">
                             Contact:{" "}
                             <a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors">
                                 {contactEmail}

@@ -20,8 +20,7 @@ export default function Page() {
   return (
     <>
     <NewsNavTabs/>
-      {/* <Title title="News"/>  */}
-      <HeroBanner
+    <HeroBanner
         imageUrl="/images/hero.jpg"
         tags={[
           { label: "Breaking", variant: "breaking", href: "/breaking" },
@@ -34,28 +33,9 @@ export default function Page() {
         views="18.4K"
         href="/articles/infrastructure-plan"
         height="h-[520px]"
-      />
-      <div className="w-full">
-
-        <Title
-          title="Categories"
-          // icon={<YourIconComponent />} // Optionally add an icon here
-          viewAllHref="/categories"
-          viewAllLabel="View All Categories"
-        />
-      </div>
-      <div className="flex flex-wrap gap-2 justify-center">
-        {categoryCardData.map((item, idx) => (
-          <CategoryCard
-            key={item.label + idx}
-            icon={item.icon}
-            label={item.label}
-          />
-        ))}
-      </div>
-
-      {/* Ad Banner Section */}
-      <div className="my-8">
+    />
+        {/* Ad Banner Section */}
+    <div>
         <AdBanner
           category="Promoted"
           title="Advertise With Us!"
@@ -63,7 +43,25 @@ export default function Page() {
           contactEmail="ads@voiceofnepal.com"
           variant="horizontal"
         />
-      </div>
+    </div>
+    <div className=" m-2 flex gap-2 justify-center overflow-x-scroll hide-scrollbar">
+        {categoryCardData.map((item, idx) => (
+          <CategoryCard
+            key={item.label + idx}
+            icon={item.icon}
+            label={item.label}
+          />
+        ))}
+    </div>
+    <section className="flex gap-2">
+      <section className="w-2/3">
+        <Title title="Latest News" viewAllHref="/news"/>
+      </section>
+      <section className="w-1/3"></section>
+
+    </section>
+
+    
       <NewsCard
         image="/blog.jpg"
         imageAlt="News Image 1"
