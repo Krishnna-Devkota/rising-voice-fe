@@ -1,0 +1,87 @@
+import React from "react";
+import Link from "next/link";
+
+interface AdBannerProps {
+    variant?: "vertical" | "horizontal";
+    label?: string;
+    category: string;
+    title: string;
+    description?: string;
+    contactEmail?: string;
+    ctaText?: string;
+    ctaHref?: string;
+    icon?: React.ReactNode;
+}
+
+export const AdBanner: React.FC<AdBannerProps> = ({
+    variant = "vertical",
+    label = "ADVERTISEMENT",
+    category,
+    title,
+    description,
+    contactEmail,
+    ctaText = "CONTACT US",
+    ctaHref = "/contact",
+    icon,
+}) => {
+    const isVertical = variant === "vertical";
+
+    return (
+        <div className="w-full flex flex-col items-center gap-2">
+            {/* Top label */}
+            <span className="text-gray-400 text-xs uppercase tracking-widest">
+                {label}
+            </span>
+
+            {/* Banner Box */}
+            <div
+                className={`relative w-full overflow-hidden rounded-xl bg-[#2a2a2a] flex items-center justify-center
+          ${isVertical ? "flex-col py-12 px-6 min-h-64" : "flex-row py-6 px-10 gap-6"}
+        `}
+            >               
+             {/* Content */}
+                <div className={`relative z-10 flex flex-col items-center text-center ${isVertical ? "gap-3" : "gap-1"}`}>
+                    {icon && (
+                        <div className={`${isVertical ? "text-5xl mb-1" : "text-3xl"}`}>
+                            {icon}
+                        </div>
+                    )}
+                    <p className="text-gray-300 text-xs font-bold uppercase tracking-widest">
+                        {category}
+                    </p>
+                    <h2 className={`text-white font-black leading-tight ${isVertical ? "text-2xl" : "text-xl"}`}>
+                        {title}
+                    </h2>
+                    {description && !contactEmail && (
+                        <p className="text-gray-400 text-sm">{description}</p>
+                    )}
+                    {contactEmail && (
+                        <p className="text-gray-400 text-sm">
+                            Contact:{" "}
+                            <a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors">
+                                {contactEmail}
+                            </a>
+                        </p>
+                    )}
+                </div>
+
+                {/* CTA button — only for vertical */}
+                {isVertical && (
+                    <Link
+                        href={ctaHref}
+                        className="relative z-10 mt-3 bg-white text-black text-sm font-black uppercase tracking-widest px-10 py-3 rounded hover:bg-gray-100 transition-colors duration-200 no-underline"
+                    >
+                        {ctaText}
+                    </Link>
+                )}
+            </div>
+
+            {/* Bottom label */}
+            <span className="text-gray-400 text-xs uppercase tracking-widest">
+                {label === "SPONSORED" ? "ADVERTISEMENT" : label}
+            </span>
+        </div>
+    );
+};
+
+
